@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marquis</title>
+  <link rel="stylesheet" href="/laceleaf/ui/tabulator.min.css">
+  <link rel="stylesheet" href="/laceleaf/ui/laceleaf-ui.css">
+  <link rel="stylesheet" href="/laceleaf/ui/laceleaf-map.css">
+  <link rel="stylesheet" href="/shell/vendor/dockview.css">
+  <link rel="stylesheet" href="/shell/shell.css">
+</head>
+<body>
+  <div id="shell-app" class="shell sidebar-collapsed" data-chat-mode="centered" data-hover-open="false">
+    <header class="shell-topbar">
+      <button id="sidebar-toggle" type="button" class="v-btn shell-sidebar-toggle" aria-label="Sidebar" title="Toggle sidebar" aria-expanded="false">☰</button>
+      <span class="shell-brand">Marquis</span>
+      <form id="global-search-form" class="shell-search-form" role="search">
+        <input id="global-search-input" type="search" placeholder="Search sources…" aria-label="Search sources" autocomplete="off">
+      </form>
+      <button id="shell-add-sources-btn" type="button" class="v-btn">+ Add sources</button>
+      <button id="shell-actions-btn" type="button" class="v-btn" title="Run an action">Actions</button>
+      <button id="shell-secrets-btn" type="button" class="v-btn" title="Manage API keys">API keys</button>
+      <button id="chat-toggle" type="button" class="v-btn" aria-label="Toggle chat" title="Toggle chat">Chat</button>
+      <input id="shell-file-picker" type="file" multiple hidden>
+    </header>
+
+    <aside id="shell-sidebar" class="shell-sidebar" aria-label="Workspace sidebar"></aside>
+
+    <main class="shell-main">
+      <nav id="shell-tabbar" class="shell-tabbar" aria-label="Workspace tabs"></nav>
+      <div id="selbar" class="shell-selbar" aria-label="Selection" data-has-selection="false"><span class="v-muted">Nothing selected.</span></div>
+      <div class="shell-workspace">
+        <aside id="chat-panel" class="shell-chat" aria-label="Chat">
+          <div id="chat-header" class="chat-header">
+            <div class="chat-header-title">
+              <span class="chat-header-label">Chat</span>
+              <span id="chat-header-scope" class="chat-header-scope"></span>
+            </div>
+            <div class="chat-header-actions">
+              <button id="chat-dock-btn" type="button" class="chat-hdr-btn" title="Dock chat beside pane" hidden>Dock</button>
+              <button id="chat-full-btn" type="button" class="chat-hdr-btn" title="Expand to centered chat">Full</button>
+              <button id="chat-minimize-btn" type="button" class="chat-hdr-btn" aria-label="Minimize chat" title="Minimize to hover pill">×</button>
+            </div>
+          </div>
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <div id="chat-attachments" class="chat-attachments" hidden></div>
+          <form id="prompt-bar" class="shell-prompt-bar">
+            <span id="chat-scope-chip" class="chat-scope-chip" hidden></span>
+            <button id="chat-attach-btn" type="button" class="chat-attach-btn" title="Attach images or documents to this message (not added to the project)" aria-label="Attach files">📎</button>
+            <input id="chat-attach-input" type="file" multiple hidden>
+            <textarea id="prompt-input" rows="2" placeholder="Ask Marquis to filter, map, open the original, or run an action…" autocomplete="off"></textarea>
+            <button id="chat-hover-expand" type="button" class="chat-hover-expand" aria-label="Expand chat" title="Expand chat" hidden>⌃</button>
+            <button id="prompt-submit" type="submit">Send</button>
+          </form>
+        </aside>
+        <div class="shell-stage">
+          <div id="panes" class="shell-panes"></div>
+        </div>
+      </div>
+    </main>
+    <div class="shell-toast-stack">
+      <div id="shell-notices" class="shell-notices" aria-live="polite"></div>
+      <div id="job-toasts" class="job-toasts" aria-label="Job progress" aria-live="polite" hidden></div>
+    </div>
+    <dialog id="shell-modal" class="shell-modal" aria-modal="true"></dialog>
+    <dialog id="shell-upload-dialog" class="shell-modal" aria-modal="true"></dialog>
+  </div>
+
+  <script type="module" src="/laceleaf/ui/index.js"></script>
+  <script type="module" src="/shell/app.js"></script>
+</body>
+</html>
